@@ -1223,3 +1223,107 @@ button[class~="back-button"]:hover {
   color: var(--purple-light) !important; 
   -webkit-text-fill-color: initial !important;
 }
+
+/* ── Solo: length picker + timer (added) ─────── */
+.length-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 8px 0 20px;
+}
+.length-option {
+  min-width: 56px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.length-option:hover { transform: translateY(-2px); border-color: var(--purple-light); }
+.length-option.active {
+  border-color: var(--purple);
+  background: var(--purple-dim);
+  box-shadow: var(--glow-sm);
+}
+.timer-badge {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+.timer-badge.low { color: var(--red); }
+.timer-bar {
+  height: 6px;
+  width: 100%;
+  background: var(--surface-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 4px 0 18px;
+}
+.timer-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--purple-light));
+  border-radius: 999px;
+  transition: width 1s linear;
+}
+
+/* ── Solo: per-question explanation (added) ──── */
+.feedback-popup .explain {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+
+/* ── Realtime arena additions ────────────────── */
+.qr-img {
+  display: block;
+  width: 200px;
+  height: 200px;
+  margin: 12px auto 4px;
+  padding: 10px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+.answer-display.correct {
+  border-color: var(--green);
+  background: var(--green-dim);
+  box-shadow: 0 0 24px rgba(63, 185, 80, 0.35);
+}
+.answer-display.dim { opacity: 0.45; }
+.answer-display .check.correct { margin-left: auto; color: var(--green); font-weight: 800; }
+.facilitator-header .timer-badge { margin-left: auto; }
+
+/* ── Mock Exam (added) ───────────────────────── */
+.exam-launch {
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 12px 16px;
+  border: 1px dashed var(--purple-light);
+  border-radius: var(--radius-sm);
+  background: var(--purple-dim);
+  color: var(--text-soft);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .12s ease, transform .12s ease;
+}
+.exam-launch:hover { transform: translateY(-1px); border-color: var(--purple); color: var(--text); }
+.exam-verdict {
+  margin: 4px auto 12px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  width: fit-content;
+}
+.exam-verdict span { font-size: 0.8rem; font-weight: 600; opacity: 0.8; letter-spacing: 0; }
+.exam-verdict.pass { background: var(--green-dim); color: var(--green); box-shadow: 0 0 24px rgba(63,185,80,0.3); }
+.exam-verdict.fail { background: var(--red-dim); color: var(--red); }
