@@ -1,0 +1,16 @@
+{
+  "name": "copilotforce",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Modular CopilotForce quiz arena platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/web run build",
+    "lint": "npm --prefix apps/web run lint",
+    "preview": "npm --prefix apps/web run preview"
+  }
+}
