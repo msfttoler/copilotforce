@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 .parcel-cache
+.partykit
 dist
 dist-ssr
 *.local
